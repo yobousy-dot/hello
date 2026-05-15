@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lapin Arc-en-ciel</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(
+        135deg,
+        #ff00cc,
+        #3333ff,
+        #00ccff,
+        #ffcc00,
+        #ff00ff
+      );
+      background-size: 400% 400%;
+      animation: gradientBG 8s ease infinite;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      max-width: 550px;
+      color: white;
+    }
+
+    .magic-button {
+      padding: 18px 36px;
+      font-size: 22px;
+      font-weight: bold;
+      border: 3px solid white;
+      border-radius: 50px;
+      cursor: pointer;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+
+      background: linear-gradient(
+        45deg,
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #33cc33,
+        #0099ff,
+        #9900ff
+      );
+
+      background-size: 300% 300%;
+      animation:
+        rainbowButton 4s linear infinite,
+        rainbowBorder 3s linear infinite;
+
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .magic-button:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .message {
+      margin-top: 30px;
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .lapin {
+      font-size: 90px;
+      animation:
+        spin 4s linear infinite,
+        bounce 1s infinite;
+    }
+
+    .main-text {
+      margin-top: 15px;
+      font-size: 28px;
+      font-weight: bold;
+
+      background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff9900,
+        #ffff00,
+        #33cc33,
+        #0099ff,
+        #9900ff
+      );
+
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      animation: rainbowText 4s linear infinite;
+    }
+
+    .sub-text {
+      margin-top: 15px;
+      font-size: 20px;
+      color: #ffff00;
+      font-style: italic;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes rainbowButton {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes rainbowBorder {
+      0%   { border-color: #ff0000; }
+      16%  { border-color: #ff9900; }
+      33%  { border-color: #ffff00; }
+      50%  { border-color: #33cc33; }
+      66%  { border-color: #0099ff; }
+      83%  { border-color: #9900ff; }
+      100% { border-color: #ff0000; }
+    }
+
+    @keyframes rainbowText {
+      0% { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        rotate: 0deg;
+      }
+
+      to {
+        rotate: 360deg;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <button class="magic-button" onclick="showMessage()">
+      🌟 Et si on essayait ?
+    </button>
+
+    <div class="message" id="message">
+      <div class="lapin">🐰✨</div>
+
+      <div class="main-text">
+        "La vie, c'est comme une boîte de chocolats :
+        on ne sait jamais sur quel lapin on va tomber."
+      </div>
+
+      <div class="sub-text">
+        Bonne journée, et n'oublie pas de danser sous la pluie ! 💃🌧️
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
